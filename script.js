@@ -10,6 +10,22 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   btn.setAttribute('aria-expanded', 'false');
 }));
 
+// Modo claro / oscuro
+const themeBtn = document.querySelector('.theme-btn');
+const syncThemeBtn = () => {
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  const label = light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+  themeBtn.setAttribute('aria-label', label);
+  themeBtn.title = label;
+};
+syncThemeBtn();
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('tema', next); } catch (e) {}
+  syncThemeBtn();
+});
+
 // Año del pie de página
 document.getElementById('year').textContent = new Date().getFullYear();
 

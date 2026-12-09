@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -21,9 +29,7 @@
   <header class="nav" id="top">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="Inicio"><span class="logo">JP</span><span>Jean Pierre Altamirano</span></a>
-      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right">
       <nav id="menu" class="menu">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
@@ -32,6 +38,14 @@
         <a href="#contacto">Contacto</a>
         <a class="btn btn-sm" href="assets/docs/CV-Jean-Pierre-Altamirano-Sanchez.pdf" target="_blank" rel="noopener">Descargar CV</a>
       </nav>
+      <button class="theme-btn" type="button" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+      </button>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
     </div>
   </header>
 
@@ -49,7 +63,7 @@
             <a class="btn btn-ghost" href="assets/docs/CV-Jean-Pierre-Altamirano-Sanchez.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
           </div>
           <ul class="social">
-            <li><a href="https://github.com/Jeanoss1" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github-white.svg" alt="" width="18" height="18">GitHub</a></li>
+            <li><a href="https://github.com/Jeanoss1" target="_blank" rel="noopener" aria-label="GitHub"><img class="ico-gh" src="assets/icons/github-white.svg" alt="" width="18" height="18">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/jean-pierre-altamirano-sanchez-07ab3126a" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></li>
             <li><a href="mailto:jaltamiranosanchez0@gmail.com" aria-label="Correo"><img src="assets/icons/gmail.svg" alt="" width="18" height="18">Correo</a></li>
           </ul>
@@ -278,7 +292,7 @@
         <div class="contact-actions">
           <a class="btn btn-ico" href="mailto:jaltamiranosanchez0@gmail.com"><img src="assets/icons/gmail.svg" alt="" width="18" height="18">jaltamiranosanchez0@gmail.com</a>
           <a class="btn btn-ghost btn-ico" href="https://www.linkedin.com/in/jean-pierre-altamirano-sanchez-07ab3126a" target="_blank" rel="noopener"><img src="assets/icons/linkedin.svg" alt="" width="18" height="18">LinkedIn</a>
-          <a class="btn btn-ghost btn-ico" href="https://github.com/Jeanoss1" target="_blank" rel="noopener"><img src="assets/icons/github-white.svg" alt="" width="18" height="18">GitHub</a>
+          <a class="btn btn-ghost btn-ico" href="https://github.com/Jeanoss1" target="_blank" rel="noopener"><img class="ico-gh" src="assets/icons/github-white.svg" alt="" width="18" height="18">GitHub</a>
           <a class="btn btn-ghost" href="assets/docs/CV-Jean-Pierre-Altamirano-Sanchez.pdf" target="_blank" rel="noopener">CV en PDF</a>
         </div>
       </div>
