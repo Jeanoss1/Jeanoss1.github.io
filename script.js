@@ -30,7 +30,7 @@ themeBtn.addEventListener('click', () => {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Animación suave al hacer scroll
-const items = document.querySelectorAll('.section, .stat, .project, .cert, .skill-card');
+const items = document.querySelectorAll('.section, .stat, .project, .cert, .skill-card, .tl-item');
 if ('IntersectionObserver' in window) {
   items.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
